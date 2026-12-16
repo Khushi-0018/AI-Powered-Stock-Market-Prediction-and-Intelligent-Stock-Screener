@@ -88,3 +88,22 @@ Without `.env`, the backend uses `backend/stockmind.db` (persistent local SQLite
 6. Open `http://localhost:5173` and click Refresh. If the browser still shows an old version, press `Ctrl+Shift+R` once.
 
 The ZIP intentionally excludes `.venv`, `node_modules`, `.env` and local database files. Reinstall dependencies on the target computer with the commands above if needed. Do not share real API keys or passwords.
+## Project Screenshots
+
+### 1. Overview Dashboard
+![Overview Dashboard](01-Overview-Dashboard.jpg)
+
+### 2. Stock Intelligence
+![Stock Intelligence](02-Stock-Intelligence.jpg)
+
+### 3. Explainable AI
+![Explainable AI](03-Explainable-AI.jpg)
+
+### 4. Stability Lab
+![Stability Lab](04-Stability-Lab.jpg)
+
+### 5. Backtesting
+![Backtesting](05-Backtesting.jpg)
+
+### 6. Data Center
+![Data Center](06-Data-Center.jpg)
