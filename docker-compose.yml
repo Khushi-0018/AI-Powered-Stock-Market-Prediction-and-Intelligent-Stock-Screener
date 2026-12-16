@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: stockmind-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: stockmind
+      POSTGRES_USER: stockmind
+      POSTGRES_PASSWORD: stockmind_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - stockmind_pgdata:/var/lib/postgresql/data
+volumes:
+  stockmind_pgdata:
