@@ -1,5 +1,17 @@
 # AI-Powered Stock Market Prediction & Intelligent Stock Screener
 
+## 🚀 Live Demo
+
+**StockMind AI is now live!**
+
+🌐 **Live Website:** https://stockmind-ai-frontend.onrender.com
+
+### Project Deployment
+- Frontend: Render Static Site
+- Backend: Render Web Service
+- Database: PostgreSQL
+
+Explore the live application and its AI-powered stock market screening features.
 An AI-powered stock market analysis and intelligent screening platform built using React, FastAPI, Python, and SQLAlchemy. The project combines historical market data, technical indicators, machine learning research modules, and explainable AI concepts to support stock analysis and screening.
 
 ## Project Overview
