@@ -1,93 +1,40 @@
-# StockMind AI — Enterprise Architecture (Milestone 1)
+# AI-Powered Stock Market Prediction & Intelligent Stock Screener
 
-React + FastAPI + SQLAlchemy + PostgreSQL-ready + research-methodology modules.
+An AI-powered stock market analysis and intelligent screening platform built using React, FastAPI, Python, and SQLAlchemy. The project combines historical market data, technical indicators, machine learning research modules, and explainable AI concepts to support stock analysis and screening.
 
-## What works in this milestone
-- Premium responsive React dashboard with dark/light theme.
-- FastAPI backend with health, stock-universe and market-data endpoints.
-- Daily historical OHLCV ingestion through yfinance for a small starter universe.
-- Persistent database using SQLite by default (zero database server setup); PostgreSQL supported through `DATABASE_URL`.
-- Feature engineering: 5/21/63-day momentum, rolling volatility, drawdown, volume change, RSI, MACD.
-- Research-methodology modules scaffolded for relative-return target, RF/XGBoost/LSTM, Ridge stacking, SHAP, ESI, disagreement and screening score.
+## Project Overview
 
-## Important honest scope
-This is the first runnable enterprise-architecture milestone, not a claim that all research experiments are complete. The starter universe is deliberately small (10 US + 10 NSE symbols). Expand it only after data ingestion is verified. The paper's original intended universe is S&P 500; the paper says initial walk-forward studies will be on S&P 500 followed by Indian-market analysis. NSE is therefore an extension in this project.
-The paper specifies a 5-year training window, subsequent-year tuning, next-month testing and monthly rolling walk-forward evaluation. A valid full evaluation needs point-in-time constituents, delisted stocks and historical data; do not report fabricated performance.
-The paper's abstract/proposed method uses 21-trading-day relative returns, RF, XGBoost and LSTM (last 60 days), Ridge stacking, SHAP, ESI from previous three rebalance dates, model disagreement, and score S = R * E^alpha * (1-D)^beta. Reason cards use the three most positive SHAP features and predefined phrases.
-`yfinance` is a convenient prototype source, not a guaranteed real-time/exchange-authorized feed. It primarily provides daily historical data and may be delayed, incomplete or rate-limited. Intraday/live feeds require a suitable provider and terms/subscription.
+The platform provides a centralized dashboard for exploring stock market data, monitoring historical price movements, analyzing stock performance, and organizing stocks through intelligent screening concepts.
 
-## Windows prerequisites
-- Python 3.11 or 3.12
-- Node.js LTS
-- VS Code
-- Optional: Docker Desktop for PostgreSQL
+It is developed using a modular enterprise-style architecture with a React frontend, FastAPI backend, and persistent database support.
 
-## Run backend (PowerShell)
-Open terminal in `backend`:
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
-If PowerShell blocks activation, avoid changing execution policy: use
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
-```
-Backend: http://127.0.0.1:8000
-API docs: http://127.0.0.1:8000/docs
+## Key Features
 
-## Run frontend
-Open a second terminal in `frontend`:
-```powershell
-npm install
-npm run dev
-```
-Frontend: http://localhost:5173
+- **Interactive Dashboard:** Responsive dashboard with dark and light themes.
+- **Stock Intelligence:** Historical stock price analysis and basic financial metrics.
+- **AI Stock Screener:** Historical momentum-based screening using available stored market data.
+- **Explainable AI:** Research modules designed around SHAP-based feature explanations.
+- **Stability Lab:** Research framework for analyzing model stability and consistency.
+- **Backtesting:** Dedicated workspace for future historical strategy evaluation.
+- **Watchlist:** Save and manage selected stocks using browser storage.
+- **Data Center:** Search and explore stored historical stock records.
+- **Market Data Integration:** Historical OHLCV data ingestion using yfinance.
+- **Database Support:** SQLite by default, with PostgreSQL compatibility.
 
-## PostgreSQL (optional)
-Copy `.env.example` to `.env`, set `DATABASE_URL`, then start the included compose service:
-```powershell
-docker compose up -d db
-```
-Example URL:
-`postgresql+psycopg://stockmind:stockmind_dev_password@localhost:5432/stockmind`
-Without `.env`, the backend uses `backend/stockmind.db` (persistent local SQLite).
+## Technology Stack
 
-## First demo
-1. Start backend and frontend.
-2. In the web app choose S&P 500, NSE India or Both.
-3. Click **Sync daily history**.
-4. Wait for provider download; results are saved to the database with market, symbol, trade date and fetch timestamp.
-5. Check API docs and dashboard records.
+| Component | Technologies |
+|---|---|
+| Frontend | React, JavaScript, CSS |
+| Backend | Python, FastAPI |
+| Database | SQLite, PostgreSQL |
+| ORM | SQLAlchemy |
+| Data Processing | Pandas, NumPy |
+| Market Data | yfinance |
+| Machine Learning Research | Random Forest, XGBoost, LSTM, Ridge |
+| Explainable AI Research | SHAP |
+| Development Tools | VS Code, Git, GitHub |
 
-## Research formula implementation notes
-- Target: `r_i(t→t+21) - median_j(r_j(t→t+21))`.
-- ESI: mean of Spearman correlations between current SHAP vector and vectors at previous 3 monthly rebalance dates.
-- Disagreement: standard deviation of the three base-model rank percentiles.
-- Screening score: `S = R * E^alpha * (1-D)^beta`, with alpha/beta selected on validation data. This code exposes the formula but parameter tuning and walk-forward evaluation are later milestones.
-- The paper normalises features cross-sectionally per date and removes highly correlated features before training.
-
-## Milestone 2 frontend update
-- Sidebar items now open separate workspace views instead of only changing the page heading.
-- Refresh uses parallel API requests, a 15-second timeout, visible errors, and a loading state.
-- Overview charts use saved historical closing prices (not generated demo points).
-- AI Screener shows a transparent historical-momentum pre-screen from available stored data; it is not presented as a trained AI prediction.
-- Stock Intelligence shows saved price history and basic historical metrics.
-- Watchlist is saved in browser local storage.
-- Data Center supports searching loaded price rows.
-- Model Lab, Explainable AI, Stability Lab and Backtesting show the current implementation status and avoid inventing model outputs. Model training, SHAP calculations and a valid walk-forward backtest still need to be implemented and validated.
-
-## Updating an existing Windows project
-1. Stop the frontend and backend terminals with `Ctrl+C`.
-2. Make a backup copy of your current project folder.
-3. Copy the updated `frontend/src/App.jsx`, `frontend/src/style.css`, and `backend/app/main.py` from this ZIP into the same paths in your project, replacing the old files.
-4. Start the backend from the `backend` folder: `..\\backend\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --reload` (or activate the backend virtual environment and run `uvicorn app.main:app --reload`).
-5. Start the frontend from the `frontend` folder: `npm run dev`.
-6. Open `http://localhost:5173` and click Refresh. If the browser still shows an old version, press `Ctrl+Shift+R` once.
-
-The ZIP intentionally excludes `.venv`, `node_modules`, `.env` and local database files. Reinstall dependencies on the target computer with the commands above if needed. Do not share real API keys or passwords.
 ## Project Screenshots
 
 ### 1. Overview Dashboard
@@ -107,3 +54,120 @@ The ZIP intentionally excludes `.venv`, `node_modules`, `.env` and local databas
 
 ### 6. Data Center
 ![Data Center](06-Data-Center.jpg)
+
+## Research Methodology
+
+The project architecture is designed around a research methodology involving:
+
+- 21-trading-day relative-return targets.
+- Random Forest, XGBoost, and LSTM model concepts.
+- Ridge stacking methodology.
+- SHAP-based feature importance and explanations.
+- Explainable Stability Index (ESI).
+- Model disagreement analysis.
+- Combined stock screening score.
+
+The proposed screening score is:
+
+`S = R × E^alpha × (1-D)^beta`
+
+Where R represents relative performance, E represents model stability, and D represents model disagreement.
+
+These are research implementation modules; complete model training, parameter tuning, SHAP calculations, and validated walk-forward evaluation remain future development milestones.
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.11 or 3.12
+- Node.js LTS
+- VS Code
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Khushi-0018/AI-Powered-Stock-Market-Prediction-and-Intelligent-Stock-Screener.git
+```
+
+### 2. Run the Backend
+
+Open a terminal:
+
+```bash
+cd AI-Powered-Stock-Market-Prediction-and-Intelligent-Stock-Screener/backend
+
+py -3.12 -m venv .venv
+
+.\.venv\Scripts\Activate.ps1
+
+python -m pip install -r requirements.txt
+
+uvicorn app.main:app --reload
+```
+
+Backend URL: http://127.0.0.1:8000
+
+API Documentation: http://127.0.0.1:8000/docs
+
+### 3. Run the Frontend
+
+Open another terminal:
+
+```bash
+cd AI-Powered-Stock-Market-Prediction-and-Intelligent-Stock-Screener/frontend
+
+npm install
+
+npm run dev
+```
+
+Frontend URL: http://localhost:5173
+
+## Database Configuration
+
+The application uses SQLite by default, requiring no separate database server.
+
+PostgreSQL is also supported through the `DATABASE_URL` environment variable and the included Docker Compose configuration.
+
+Refer to `.env.example` for the configuration template. Never upload actual passwords or API keys.
+
+## Current Implementation Status
+
+The current milestone includes:
+
+- Responsive React dashboard.
+- FastAPI backend and API endpoints.
+- Historical market data ingestion.
+- Persistent database storage.
+- Stock intelligence and historical data exploration.
+- Watchlist and Data Center functionality.
+- Research methodology modules and dedicated workspaces.
+
+### Current Limitations
+
+- Market data is primarily historical and may be delayed or incomplete.
+- The starter stock universe is intentionally limited.
+- Complete model training and validation are not yet implemented.
+- SHAP calculations and validated backtesting remain future milestones.
+- Live intraday market feeds require a suitable external provider.
+
+## Future Scope
+
+- Complete machine learning model training and optimization.
+- Implement validated stock price prediction.
+- Integrate advanced Explainable AI visualizations.
+- Develop reliable walk-forward backtesting.
+- Expand the stock universe and historical datasets.
+- Integrate suitable real-time market data providers.
+- Improve model stability and prediction reliability.
+
+## Author
+
+**Khushi Hingmire**
+
+GitHub: https://github.com/Khushi-0018
+
+---
+
+*Developed as an AI and machine learning-based stock market analysis and screening project.*
